@@ -92,6 +92,23 @@ function AdminLogin({ onLogin }) {
   );
 }
 
+/* أيقونة وعنوان التاب الخاصين بلوحة التحكم — بيرجعوا لأيقونة الموقع لما تخرج منها */
+function useAdminIcon(pending) {
+  useEffect(() => {
+    const links = [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')];
+    const old = links.map((l) => l.getAttribute('href'));
+    links.forEach((l) => l.setAttribute('href', l.getAttribute('href').replace('/icons/icon', '/icons/admin-icon')));
+    const oldTitle = document.title;
+    return () => {
+      links.forEach((l, i) => l.setAttribute('href', old[i]));
+      document.title = oldTitle;
+    };
+  }, []);
+  useEffect(() => {
+    document.title = `${pending ? `(${pending}) ` : ''}لوحة التحكم | مكشكش`;
+  }, [pending]);
+}
+
 /* ---------------- Layout ---------------- */
 export default function AdminLayout() {
   const { showToast } = useStore();
@@ -107,6 +124,7 @@ export default function AdminLayout() {
   const isKds = pathname.startsWith('/admin/kitchen');
 
   const logout = useCallback(() => { adminToken.set(null); setUser(null); }, []);
+  useAdminIcon(pending);
   useEffect(() => { setUnauthorizedHandler(() => { adminToken.set(null); setUser(null); }); }, []);
 
   useEffect(() => {
