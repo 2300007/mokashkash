@@ -3,9 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { EmptyState, Notice, ProductCard, Stepper } from '../../components/ui.jsx';
 import { lineTotal, useStore } from '../../context/StoreContext.jsx';
-import { DEMO_COUPONS } from '../../data/demo.js';
-import { getProduct } from '../../data/menu.js';
-import { SETTINGS, currency } from '../../data/restaurant.js';
+import { currency } from '../../lib/constants.js';
 import useQuickAdd from '../../hooks/useQuickAdd.js';
 
 export function OrderSummary({ deliveryFee, showDelivery = true }) {
@@ -24,22 +22,21 @@ export function OrderSummary({ deliveryFee, showDelivery = true }) {
 }
 
 export function CouponBox() {
-  const { coupon, setCoupon, totals } = useStore();
+  const { coupon, applyCoupon, removeCoupon } = useStore();
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
-  const apply = (e) => {
+  const [busy, setBusy] = useState(false);
+  const apply = async (e) => {
     e.preventDefault();
-    const c = DEMO_COUPONS.find((x) => x.code === code.trim().toUpperCase() && x.active);
-    if (!c) { setError('الكود ده مش صالح أو انتهى'); return; }
-    if (totals.subtotal < c.min) { setError(`الكود ده للطلبات فوق ${currency(c.min)}`); return; }
-    setError(''); setCoupon(c);
+    setBusy(true);
+    try { await applyCoupon(code.trim()); setError(''); setCode(''); } catch (err) { setError(err.message); } finally { setBusy(false); }
   };
   if (coupon) {
     return (
       <div className="coupon-applied">
         <Icon name="tag" size={18} />
-        <span className="grow">كوبون <strong className="ltr">{coupon.code}</strong> اتطبّق</span>
-        <button type="button" className="btn btn--ghost btn--sm" onClick={() => setCoupon(null)}>شيل</button>
+        <span className="grow">كوبون <strong className="ltr">{coupon.code}</strong> اتطبّق · وفّرت {currency(coupon.discount)}</span>
+        <button type="button" className="btn btn--ghost btn--sm" onClick={removeCoupon}>شيل</button>
       </div>
     );
   }
@@ -48,7 +45,7 @@ export function CouponBox() {
       <label htmlFor="coupon">كود الخصم</label>
       <div className="row gap-sm">
         <input id="coupon" className="input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="اكتب الكود هنا" autoComplete="off" />
-        <button type="submit" className="btn btn--dark" disabled={!code.trim()}>تطبيق</button>
+        <button type="submit" className="btn btn--dark" disabled={!code.trim() || busy}>{busy ? '…' : 'تطبيق'}</button>
       </div>
       {error && <span className="field-error" role="alert">{error}</span>}
     </form>
@@ -56,10 +53,11 @@ export function CouponBox() {
 }
 
 export default function Cart() {
-  const { cart, updateQty, removeLine, orderingOpen } = useStore();
+  const { cart, updateQty, removeLine, orderingOpen, ordering, getProduct, totals } = useStore();
   const navigate = useNavigate();
   const quickAdd = useQuickAdd();
-  const suggestions = ['fries-cheddar', 'rizo-mokashkash', 'v-cola', 'onion-rings'].map(getProduct).filter((p) => p && !cart.some((l) => l.productId === p.id)).slice(0, 3);
+  const suggestions = ['fries-cheddar', 'rizo-mokashkash', 'v-cola', 'onion-rings'].map(getProduct).filter((p) => p && !p.soldOut && !cart.some((l) => l.productId === p.id)).slice(0, 3);
+  const belowMin = ordering.minOrder > 0 && totals.subtotal < ordering.minOrder;
 
   if (!cart.length) {
     return (
@@ -113,11 +111,12 @@ export default function Cart() {
           <CouponBox />
           <hr className="divider" />
           <OrderSummary deliveryFee={null} />
-          {!orderingOpen && <Notice tone="warning" icon="clock">الطلب أونلاين متوقف مؤقتًا — السلة محفوظة لحد ما نفتح.</Notice>}
-          <button type="button" className="btn btn--primary btn--lg btn--block" disabled={!orderingOpen} onClick={() => navigate('/checkout')}>
+          {!orderingOpen && <Notice tone="warning" icon="clock">{ordering.reason || 'الطلب أونلاين متوقف مؤقتًا'} — السلة محفوظة لحد ما نفتح.</Notice>}
+          {belowMin && <Notice tone="info" icon="info">الحد الأدنى للطلب {currency(ordering.minOrder)} — فاضلك {currency(ordering.minOrder - totals.subtotal)}.</Notice>}
+          <button type="button" className="btn btn--primary btn--lg btn--block" disabled={!orderingOpen || belowMin} onClick={() => navigate('/checkout')}>
             كمّل الطلب
           </button>
-          <p className="caption text-center">رسوم التوصيل بتظهر في الخطوة الجاية حسب منطقتك{SETTINGS.deliveryFeeIsDemo ? ' (حاليًا رقم تجريبي)' : ''}.</p>
+          <p className="caption text-center">رسوم التوصيل بتظهر في الخطوة الجاية حسب منطقتك.</p>
         </aside>
       </div>
     </div>

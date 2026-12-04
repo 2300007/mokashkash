@@ -2,28 +2,27 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { EmptyState, ProductCard } from '../../components/ui.jsx';
-import { CATEGORIES, PRODUCTS } from '../../data/menu.js';
+import { useStore } from '../../context/StoreContext.jsx';
 import useQuickAdd from '../../hooks/useQuickAdd.js';
 
 const norm = (s) => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
 
 export default function Menu() {
   const quickAdd = useQuickAdd();
+  const { categories: CATEGORIES, products: PRODUCTS } = useStore();
   const [params] = useSearchParams();
   const [q, setQ] = useState('');
-  const [active, setActive] = useState(CATEGORIES[0].id);
-  const [loading, setLoading] = useState(true);
+  const [active, setActive] = useState(CATEGORIES[0]?.id);
+  const loading = false;
   const searchRef = useRef(null);
 
-  // محاكاة تحميل (Skeleton) — مع الباك إند ده هيبقى وقت جلب المنيو
-  useEffect(() => { const t = setTimeout(() => setLoading(false), 450); return () => clearTimeout(t); }, []);
   useEffect(() => { if (params.get('focus') === 'search') searchRef.current?.focus(); }, [params]);
 
   const filtered = useMemo(() => {
     if (!q.trim()) return null;
     const n = norm(q.trim());
     return PRODUCTS.filter((p) => norm(p.name).includes(n) || norm(p.desc).includes(n));
-  }, [q]);
+  }, [q, PRODUCTS]);
 
   // تفعيل التاب حسب القسم الظاهر
   useEffect(() => {
@@ -34,7 +33,7 @@ export default function Menu() {
     );
     CATEGORIES.forEach((c) => { const el = document.getElementById(c.id); if (el) obs.observe(el); });
     return () => obs.disconnect();
-  }, [filtered, loading]);
+  }, [filtered, loading, CATEGORIES]);
 
   const jump = (id) => {
     setActive(id);
@@ -98,7 +97,8 @@ export default function Menu() {
         ) : (
           CATEGORIES.map((c) => {
             const items = PRODUCTS.filter((p) => p.cat === c.id);
-            const compact = ['extras', 'sauces', 'drinks'].includes(c.id);
+            if (!items.length) return null;
+            const compact = c.compact;
             return (
               <section key={c.id} id={c.id} className="menu-section">
                 <h2 className="h2 menu-section__title">{c.name}<span className="subtle body-s">{items.length} صنف</span></h2>

@@ -2,15 +2,21 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { Badge, EmptyState, Notice, OptionRow, Stepper } from '../../components/ui.jsx';
-import { CATEGORIES, OPTION_GROUPS, getProduct } from '../../data/menu.js';
-import { currency } from '../../data/restaurant.js';
+import { currency } from '../../lib/constants.js';
 import { useStore } from '../../context/StoreContext.jsx';
+
+const NO_DRINK = { id: 'none', label: 'من غير مشروب', price: 0 };
 
 export default function Product() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addToCart, orderingOpen, ordering, getProduct, categories, optionGroups } = useStore();
   const product = getProduct(id);
-  const { addToCart, orderingOpen } = useStore();
+  const OPTION_GROUPS = {
+    extras: optionGroups.extras?.items || [],
+    sauces: optionGroups.sauces?.items || [],
+    drinks: [NO_DRINK, ...(optionGroups.drinks?.items || [])],
+  };
 
   const [sizeId, setSizeId] = useState(product?.sizes[0]?.id);
   const [extras, setExtras] = useState([]);
@@ -29,7 +35,7 @@ export default function Product() {
     const d = OPTION_GROUPS.drinks.find((o) => o.id === drink);
     if (d && d.id !== 'none') list.push(d);
     return list;
-  }, [product, extras, sauces, drink]);
+  }, [product, extras, sauces, drink]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!product) {
     return (
@@ -41,7 +47,7 @@ export default function Product() {
 
   const unit = size.price + chosen.reduce((a, o) => a + o.price, 0);
   const total = unit * qty;
-  const cat = CATEGORIES.find((c) => c.id === product.cat);
+  const cat = categories.find((c) => c.id === product.cat);
   const toggle = (list, setList, oid) => setList(list.includes(oid) ? list.filter((x) => x !== oid) : [...list, oid]);
   const showOptions = product.options === 'sandwich' || product.options === 'meal';
 
@@ -119,7 +125,7 @@ export default function Product() {
           <div className="add-bar">
             <Stepper value={qty} onChange={setQty} min={1} max={20} />
             <button type="button" className="btn btn--primary btn--lg grow" disabled={product.soldOut || !orderingOpen} onClick={add}>
-              {product.soldOut ? 'مش متاح' : !orderingOpen ? 'الطلب متوقف مؤقتًا' : <>أضف للسلة · {currency(total)}</>}
+              {product.soldOut ? 'مش متاح' : !orderingOpen ? (ordering.reason || 'الطلب متوقف مؤقتًا') : <>أضف للسلة · {currency(total)}</>}
             </button>
           </div>
         </div>

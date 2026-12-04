@@ -1,9 +1,5 @@
-// =========================================================
-// منيو مكشكش — الأسعار من المنيو الحقيقي (ج.م)
-// الصور: صور مولّدة بالذكاء الاصطناعي للعرض — تتبدل بتصوير حقيقي.
-// =========================================================
-
-const IMG = (name) => `${import.meta.env.BASE_URL}images/food/${name}.webp`;
+// بيانات البداية (Seed) — منيو مكشكش الحقيقي. بتتنسخ لقاعدة البيانات أول مرة بس.
+const IMG = (name) => `/images/food/${name}.webp`;
 
 export const PHOTOS = {
   hero: IMG('hero-bucket-and-sandwich'),
@@ -135,13 +131,3 @@ export const OPTION_GROUPS = {
   ),
 };
 
-export const getProduct = (id) => PRODUCTS.find((p) => p.id === id);
-export const byCategory = (cat) => PRODUCTS.filter((p) => p.cat === cat);
-export const basePrice = (p) => Math.min(...p.sizes.map((s) => s.price));
-export const BEST_SELLERS = PRODUCTS.filter((p) => p.badge === 'best');
-
-export const BADGES = {
-  best: { label: 'الأكثر طلبًا', cls: 'badge--best', icon: 'flame' },
-  new: { label: 'جديد', cls: 'badge--new', icon: 'sparkle' },
-  featured: { label: 'مميز', cls: 'badge--featured', icon: 'star' },
-};

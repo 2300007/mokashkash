@@ -1,0 +1,21 @@
+{
+  "name": "mokashkash-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MOKASHKASH API — Express + SQLite (node:sqlite)",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js",
+    "create-admin": "node --disable-warning=ExperimentalWarning src/create-admin.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

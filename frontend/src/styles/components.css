@@ -252,3 +252,9 @@
 /* ---------- Progress ---------- */
 .progress { height: 8px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
 .progress > span { display: block; height: 100%; background: var(--bg-accent); border-radius: inherit; transition: width 400ms var(--ease-out); }
+
+/* ---- Loading spinner ---- */
+.loading-block { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-md); padding: var(--space-5xl) var(--space-lg); }
+.spinner { width: 36px; height: 36px; border-radius: 50%; border: 4px solid var(--bg-brand-subtle); border-top-color: var(--bg-brand); animation: mk-spin .8s linear infinite; }
+@keyframes mk-spin { to { transform: rotate(360deg); } }
+.toggle:disabled { opacity: .45; cursor: not-allowed; }

@@ -223,3 +223,10 @@
 .admin { overflow-x: clip; }
 .admin-content > *, .orders-layout > *, .admin-grid-2 > *, .admin-grid-form > * { min-width: 0; }
 @media (max-width: 767px) { .admin-head .h1 { font-size: 24px; } .order-detail .row.gap-md:last-of-type { flex-wrap: wrap; } }
+
+/* ---- Live connection indicator ---- */
+.live-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-tertiary); white-space: nowrap; }
+.live-dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--neutral-300); }
+.live-dot.is-live { color: var(--text-success); }
+.live-dot.is-live::before { background: var(--bg-success); box-shadow: 0 0 0 3px var(--bg-success-subtle); }
+.admin-login { min-height: 100vh; background: var(--bg-inverse); }

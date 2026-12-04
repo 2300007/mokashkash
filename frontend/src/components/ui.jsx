@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
-import { BADGES, basePrice } from '../data/menu.js';
-import { ORDER_STATUSES } from '../data/demo.js';
-import { currency } from '../data/restaurant.js';
+import { BADGES, ORDER_STATUSES, basePrice, currency } from '../lib/constants.js';
 import { useStore } from '../context/StoreContext.jsx';
 
 export function Logo({ size = 56, className = '' }) {
   return (
     <Link to="/" className={`logo ${className}`} aria-label="مكشكش — الرئيسية">
-      <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="مكشكش" width={size} height={size} style={{ width: size, height: 'auto' }} />
+      <img src="/images/logo.png" alt="مكشكش" width={size} height={size} style={{ width: size, height: 'auto' }} />
     </Link>
   );
 }
@@ -160,9 +158,29 @@ export function Toast() {
   );
 }
 
-export function Toggle({ checked, onChange, label }) {
+export function Toggle({ checked, onChange, label, disabled }) {
   return (
-    <button type="button" role="switch" aria-checked={checked} aria-label={label} className="toggle" onClick={() => onChange(!checked)} />
+    <button type="button" role="switch" aria-checked={!!checked} aria-label={label} className="toggle" disabled={disabled} onClick={() => onChange(!checked)} />
+  );
+}
+
+export function Loading({ label = 'جاري التحميل…' }) {
+  return (
+    <div className="loading-block" role="status" aria-live="polite">
+      <span className="spinner" aria-hidden="true" />
+      <span className="body-s muted">{label}</span>
+    </div>
+  );
+}
+
+export function ErrorState({ error, onRetry }) {
+  return (
+    <div className="state">
+      <div className="state-icon"><Icon name="alert" /></div>
+      <h2 className="h3">{error?.status === 404 ? 'مش لاقيين اللي بتدور عليه' : 'حصلت مشكلة'}</h2>
+      <p>{error?.message || 'جرّب تاني'}</p>
+      {onRetry && <button type="button" className="btn btn--primary" onClick={() => onRetry()}><Icon name="refresh" />جرّب تاني</button>}
+    </div>
   );
 }
 
