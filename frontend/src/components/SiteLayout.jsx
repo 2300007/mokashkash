@@ -93,7 +93,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div className="stack gap-md">
-          <img src="/images/logo.png" alt="مكشكش" width="96" height="84" className="footer-logo" />
+          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="مكشكش" width="96" height="84" className="footer-logo" />
           <p className="muted-inverse">{RESTAURANT.name} — {RESTAURANT.tagline}. {RESTAURANT.branch.address}.</p>
         </div>
         <div className="stack gap-sm">

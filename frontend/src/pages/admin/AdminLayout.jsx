@@ -43,7 +43,7 @@ export default function AdminLayout() {
     <div className={`admin ${isKds ? 'admin--kds' : ''}`}>
       <aside className={`admin-side ${open ? 'is-open' : ''}`} aria-label="قائمة لوحة التحكم">
         <div className="admin-side__brand">
-          <img src="/images/logo.png" alt="" width="44" height="40" />
+          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" width="44" height="40" />
           <div><strong>مكشكش</strong><span>لوحة التحكم</span></div>
         </div>
         <nav className="admin-side__nav">

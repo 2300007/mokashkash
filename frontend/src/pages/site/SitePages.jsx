@@ -183,7 +183,7 @@ export function Login() {
   return (
     <div className="login-page">
       <div className="login-card card card-pad stack gap-lg">
-        <img src="/images/logo.png" alt="مكشكش" width="96" height="84" className="login-logo" />
+        <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="مكشكش" width="96" height="84" className="login-logo" />
         <div className="text-center stack gap-xs">
           <h1 className="h2">{step === 'phone' ? 'تسجيل الدخول' : 'اكتب كود التأكيد'}</h1>
           <p className="muted body-s">{step === 'phone' ? 'ادخل رقم موبايلك وهنبعتلك كود تأكيد' : <>بعتنا كود من 4 أرقام على <span className="ltr">{phone}</span></>}</p>

@@ -3,7 +3,7 @@
 // الصور: صور مولّدة بالذكاء الاصطناعي للعرض — تتبدل بتصوير حقيقي.
 // =========================================================
 
-const IMG = (name) => `/images/food/${name}.webp`;
+const IMG = (name) => `${import.meta.env.BASE_URL}images/food/${name}.webp`;
 
 export const PHOTOS = {
   hero: IMG('hero-bucket-and-sandwich'),

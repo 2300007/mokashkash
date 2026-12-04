@@ -8,7 +8,7 @@ import { useStore } from '../context/StoreContext.jsx';
 export function Logo({ size = 56, className = '' }) {
   return (
     <Link to="/" className={`logo ${className}`} aria-label="مكشكش — الرئيسية">
-      <img src="/images/logo.png" alt="مكشكش" width={size} height={size} style={{ width: size, height: 'auto' }} />
+      <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="مكشكش" width={size} height={size} style={{ width: size, height: 'auto' }} />
     </Link>
   );
 }
