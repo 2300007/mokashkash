@@ -1,0 +1,98 @@
+/* =========================================================
+   Mokashkash Design Tokens — مصدرها متغيرات Figma (Design System)
+   الألوان الأساسية: أحمر · أسود · أبيض · أصفر
+   ========================================================= */
+:root {
+  /* ---- Primitives ---- */
+  --red-50: #fff1f1;  --red-100: #ffdedf; --red-200: #ffbdbf; --red-300: #ff8a8e;
+  --red-400: #f94f55; --red-500: #ed1c24; --red-600: #c8121a; --red-700: #a10f15;
+  --red-800: #7d1116; --red-900: #4a080b;
+
+  --yellow-50: #fffde6; --yellow-100: #fff9b8; --yellow-200: #fff27a; --yellow-300: #ffeb3d;
+  --yellow-400: #ffe500; --yellow-500: #f5c800; --yellow-600: #c99a00; --yellow-700: #7a5a00;
+
+  --neutral-0: #ffffff;  --neutral-25: #faf8f6; --neutral-50: #f4f1ee; --neutral-100: #e9e5e1;
+  --neutral-200: #d6d1cc; --neutral-300: #b5aea8; --neutral-400: #8c857f; --neutral-500: #6b6560;
+  --neutral-600: #4d4844; --neutral-700: #35312e; --neutral-800: #211e1c; --neutral-900: #121010;
+
+  --green-50: #ecfdf3; --green-500: #16a34a; --green-700: #15803d;
+  --blue-50: #eff6ff;  --blue-500: #2563eb;  --blue-700: #1d4ed8;
+  --orange-50: #fff4ec; --orange-500: #f97316; --orange-700: #c2410c;
+
+  /* ---- Semantic: backgrounds ---- */
+  --bg-page: var(--neutral-25);
+  --bg-surface: var(--neutral-0);
+  --bg-subtle: var(--neutral-50);
+  --bg-inverse: var(--neutral-900);
+  --bg-inverse-raised: var(--neutral-800);
+  --bg-inverse-subtle: var(--neutral-700);
+  --bg-brand: var(--red-500);
+  --bg-brand-hover: var(--red-600);
+  --bg-brand-subtle: var(--red-50);
+  --bg-accent: var(--yellow-400);
+  --bg-accent-subtle: var(--yellow-50);
+  --bg-success: var(--green-500);
+  --bg-success-subtle: var(--green-50);
+  --bg-warning: var(--orange-500);
+  --bg-warning-subtle: var(--orange-50);
+  --bg-danger: var(--red-600);
+  --bg-danger-subtle: var(--red-50);
+  --bg-info: var(--blue-500);
+  --bg-info-subtle: var(--blue-50);
+  --bg-disabled: var(--neutral-100);
+
+  /* ---- Semantic: text ---- */
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-tertiary: var(--neutral-500);
+  --text-inverse: var(--neutral-0);
+  --text-inverse-secondary: var(--neutral-300);
+  --text-brand: var(--red-600);
+  --text-on-brand: var(--neutral-0);
+  --text-on-accent: var(--neutral-900);
+  --text-accent: var(--yellow-400);
+  --text-success: var(--green-700);
+  --text-warning: var(--orange-700);
+  --text-danger: var(--red-700);
+  --text-info: var(--blue-700);
+  --text-disabled: var(--neutral-400);
+
+  /* ---- Semantic: borders ---- */
+  --border-default: var(--neutral-100);
+  --border-strong: var(--neutral-200);
+  --border-brand: var(--red-500);
+  --border-focus: var(--blue-500);
+  --border-danger: var(--red-600);
+  --border-inverse: var(--neutral-700);
+  --border-success: var(--green-500);
+
+  /* ---- Spacing ---- */
+  --space-2xs: 2px; --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px;
+  --space-xl: 20px; --space-2xl: 24px; --space-3xl: 32px; --space-4xl: 40px; --space-5xl: 48px;
+  --space-6xl: 64px; --space-7xl: 80px;
+
+  /* ---- Radius ---- */
+  --radius-xs: 4px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --radius-xl: 24px; --radius-2xl: 32px; --radius-full: 999px;
+
+  /* ---- Typography ---- */
+  --font-display: 'Changa', 'Cairo', system-ui, sans-serif;
+  --font-body: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-latin-display: 'Roboto Condensed', 'Cairo', sans-serif;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(18, 16, 16, 0.06), 0 1px 3px rgba(18, 16, 16, 0.08);
+  --shadow-md: 0 4px 12px rgba(18, 16, 16, 0.08);
+  --shadow-lg: 0 12px 32px rgba(18, 16, 16, 0.14);
+  --shadow-brand: 0 8px 24px rgba(237, 28, 36, 0.32);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+
+  /* ---- Layout ---- */
+  --container: 1280px;
+  --header-h: 72px;
+  --bottom-nav-h: 68px;
+}
